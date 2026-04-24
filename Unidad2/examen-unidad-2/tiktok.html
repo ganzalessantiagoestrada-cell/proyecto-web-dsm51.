@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TikTok Video</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 20px; text-align: center; }
+        .nav-simple { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        .nav-simple a { margin-right: 15px; text-decoration: none; color: #555; font-size: 14px; }
+        
+        .video-wrapper {
+            max-width: 325px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body onload="cargarTikTok()">
+
+    <div class="nav-simple">
+        <a href="examen.html">INICIO</a>
+    </div>
+
+    <h2>Video en Directo</h2>
+
+    <div class="video-wrapper" id="tiktok-container">
+        <p style="color: white; padding: 20px;">Cargando video...</p>
+    </div>
+
+    <script>
+        async function cargarTikTok() {
+            const videoUrl = "https://www.tiktok.com/@realjayllnn/video/7586112300378033422?is_from_webapp=1&sender_device=pc";
+            const container = document.getElementById('tiktok-container');
+
+            try {
+                const response = await fetch(`https://www.tiktok.com/oembed?url=${videoUrl}`);
+                const data = await response.json();
+
+                container.innerHTML = data.html;
+
+                let script = document.createElement('script');
+                script.src = "https://www.tiktok.com/embed.js";
+                document.body.appendChild(script);
+
+            } catch (error) {
+                container.innerHTML = "<p>Error al cargar el video.</p>";
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

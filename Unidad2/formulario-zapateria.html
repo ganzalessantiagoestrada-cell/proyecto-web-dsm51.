@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Venta de Calzado - Registro</title>
+</head>
+<body>
+
+    <h1>Registro de Venta de Zapatos</h1>
+    <p>Complete la información de la venta realizada:</p>
+    
+    <hr>
+
+    <form action="#" method="post">
+        
+        <label for="modelo">Modelo / Estilo:</label><br>
+        <input type="text" id="modelo" name="modelo" placeholder="Ej. Bota Casual" required>
+        <br><br>
+
+        <label for="color">Color del zapato:</label><br>
+        <select id="color" name="color" required>
+            <option value="">-- Seleccione un color --</option>
+            <option value="Negro">Negro</option>
+            <option value="Camel">Camel</option>
+        </select>
+        <br><br>
+
+        <label for="talla">Talla (Números enteros solamente):</label><br>
+        <input type="number" id="talla" name="talla" 
+            min="15" max="32" 
+            step="1" 
+            title="Solo se aceptan números enteros (sin medios puntos)" 
+            required>
+        <br><br>
+
+        <label for="precio">Precio de venta (MXN):</label><br>
+        <input type="number" id="precio" name="precio" 
+            min="100" max="1000" 
+            step="1" 
+            placeholder="$100 - $1000" 
+            required>
+        <br><br>
+
+        <label for="cantidad">Cantidad de pares:</label><br>
+        <input type="number" id="cantidad" name="cantidad" min="1" value="1" required>
+        <br><br>
+
+        <hr>
+
+        <h3>Información del Cliente</h3>
+
+        <label for="cliente">Nombre del Cliente:</label><br>
+        <input type="text" id="cliente" name="cliente" required>
+        <br><br>
+
+        <label for="fecha_venta">Fecha de Venta:</label><br>
+        <input type="date" id="fecha_venta" name="fecha_venta" value="2026-02-09" required>
+        <br><br>
+
+        <hr>
+
+        <button type="submit">Registrar Venta</button>
+        <button type="reset">Limpiar Registro</button>
+
+    </form>
+
+</body>
+</html>

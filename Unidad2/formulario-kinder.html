@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Veterinaria - Control de Mascotas</title>
+</head>
+<body>
+
+    <h1>Registro de Paciente Veterinario</h1>
+    <p>Ingrese los datos de la mascota y del propietario para la apertura del expediente clínico.</p>
+    
+    <hr>
+
+    <form action="#" method="post">
+        
+        <h3>Datos de la Mascota</h3>
+        
+        <label for="nombre_mascota">Nombre de la mascota:</label><br>
+        <input type="text" id="nombre_mascota" name="nombre_mascota" placeholder="Ej. Max" required>
+        <br><br>
+
+        <label for="especie">Especie:</label><br>
+        <select id="especie" name="especie" required>
+            <option value="">-- Seleccione --</option>
+            <option value="Canino">Canino (Perro)</option>
+            <option value="Felino">Felino (Gato)</option>
+            <option value="Ave">Ave</option>
+            <option value="Reptil">Reptil</option>
+            <option value="Otro">Otro</option>
+        </select>
+        <br><br>
+
+        <label for="raza">Raza:</label><br>
+        <input type="text" id="raza" name="raza" placeholder="Ej. Husky, Siamés..." required>
+        <br><br>
+
+        <label for="fecha_nacimiento">Fecha de nacimiento:</label><br>
+        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" max="2026-02-09" required>
+        <br><br>
+
+        <label for="edad">Edad aproximada (Años):</label><br>
+        <input type="number" id="edad" name="edad" min="0" max="30" required>
+        <br><br>
+
+        <label for="peso">Peso (Kg):</label><br>
+        <input type="number" id="peso" name="peso" min="0.1" max="150" step="0.1" required>
+        <br><br>
+
+        <label for="estatura">Estatura / Altura (cm):</label><br>
+        <input type="number" id="estatura" name="estatura" min="5" max="200" required>
+        <br><br>
+
+        <hr>
+
+        <h3>Datos del Propietario</h3>
+
+        <label for="propietario">Nombre completo del dueño:</label><br>
+        <input type="text" id="propietario" name="propietario" required>
+        <br><br>
+
+        <label for="telefono">Teléfono de contacto (10 dígitos):</label><br>
+        <input type="tel" id="telefono" name="telefono" 
+               pattern="[0-9]{10}" 
+               title="Ingrese los 10 dígitos de su número telefónico" 
+               placeholder="3111234567" required>
+        <br><br>
+
+        <label for="direccion">Dirección completa:</label><br>
+        <input type="text" id="direccion" name="direccion" size="60" required>
+        <br><br>
+
+        <hr>
+
+        <button type="submit">Dar de alta mascota</button>
+        <button type="reset">Limpiar formulario</button>
+
+    </form>
+
+</body>
+</html>
